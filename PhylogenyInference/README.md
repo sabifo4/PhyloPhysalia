@@ -506,7 +506,17 @@ done
 
 You will see that, apart from getting the consensus tree (i.e., output file with extension `con.tre`), you will get two additional output files:
 
-* `*.bplist`: output file that one should read to check which bipartitions present more discrepancies between chains -- you should see as many columns as chains were run! This bipartition list is merged to generate the consensus tree.
+* `*.bplist`: output file that one should read to check which bipartitions present more discrepancies between chains. The first column shows the bipartition pattern, and the asterisks, `*` show the taxa on one side of the branch and `.` taxa on the other side. E.g.: `....****....` means taxa 5, 6, 7 and 8 are separated from all the others. If you were to "cut" this branch, on one side you would have taxa 5, 6, 7, and 8 and, in the other side, you would have taxa 1, 2, 3, 4, 9, 10, 11, 12 (the order is not specified):
+
+  ```txt
+      5 ─┐              ┌─ 1, 2
+      6 ─┤              │
+          ●━━━━━━━━━━━━━●
+      7 ─┤              │
+      8 ─┘              └─ 3, 4, 9–12
+  ```
+
+  Then, you have a number showing how often the chains sampled that particular split. Then, a column with the posterior probability of that split in every chain (if we ran 4, we expect to see 4 numbers here). Lastly, we will see four numbers corresponding to the mean length of that branch in each chain. **This bipartition list is merged to generate the consensus tree as each row will help inform how the different clades are to be defined**.
 * `*.bpdiff`: `meandiff` and `maxdiff` values referring to the maximum and minimum difference values in bipartition frequencies among the chains run. If we obtained `maxdiff = 1`, the program would be hinting mixing issues: at least one clade appears with probability equal to 1 in one chain and 0 in another. File `*.bplist` can be used to further investigate which bipartitions are problematic and, if the clade of interest is not affected and discrepancies between chains are low, we could potentially continue our analysis.
 
 Now, time to explore our runs with `Tracer`!
