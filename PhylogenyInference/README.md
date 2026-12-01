@@ -73,7 +73,8 @@ c & e & f & .
 
 >> The exchangeability rates will be the same for all components of the profile mixture selected by the user. The example above shows an example under the GTR model (all exchangeability rates are free parameters), but other matrices are available and exchangeability rates will be fixed: `-poi`, `-lg`, `-wag`, `-jtt`, `-mtrev`, `-mtzoa`, `-mtart`, `-rr <filename>`.
 
-**Equilibrium frequencies**:
+> **Equilibrium frequencies**:
+
 $\left[\pi_{T},\pi_{C},\pi_{A},\pi_{G}\right]$
 
 >> The equilibrium frequencies vary across sites, the option you specify decides how such variation is modelled: `-cat`, `-ncat <n>`, `-catfix <predef>`, `-catfix <filename>`.
@@ -152,9 +153,9 @@ Once we have our simulated alignments ready, we can run `PhyloBayes` under diffe
 > [!IMPORTANT]
 > Analyses in `PhyloBayes` can take a long time to run, and so we have the results ready. Nevertheless, we will go through the assumptions and commands you would need to run in this case.
 
-* `CAT+GTR`: **among-site compositional heterogeneity** is assumed. The exchangeability rates will be based on the **GTR substitution matrix** (`-gtr`) and a **Dirichlet process will be used to infer the frequency profiles across sites** (CAT model. `-cat`).
+* `CAT+GTR`: **among-site compositional heterogeneity** is assumed. The exchangeability rates will be based on the **GTR substitution matrix** (`-gtr`) and a **Dirichlet process will be used to infer the frequency profiles across sites** (CAT model, `-cat`).
 * `GTR`: **among-site compositional homogeneity** is assumed. The exchangeability rates will be based on the **GTR substitution matrix** (`-gtr`) and a **uniform density will be modelling frequency profiles across sites** (i.e., `-ncat 1`, one single matrix of profiles for all sites of the alignment).
-* `CAT+LG`: **among-site compositional heterogeneity** is assumed. The exchangeability rates will be based on the **LG substitution matrix** (`-lg`) and a **Dirichlet process will be used to infer the frequency profiles across sites** (CAT model. `-cat`).
+* `CAT+LG`: **among-site compositional heterogeneity** is assumed. The exchangeability rates will be based on the **LG substitution matrix** (`-lg`) and a **Dirichlet process will be used to infer the frequency profiles across sites** (CAT model, `-cat`).
 * `LG`: **among-site compositional homogeneity** is assumed. The exchangeability rates will be based on the **LG substitution matrix** (`-lg`) and a **uniform density will be modelling frequency profiles across sites** (i.e., `-ncat 1`, one single matrix of profiles for all sites of the alignment).
 
 > [!IMPORTANT]
@@ -511,7 +512,7 @@ You will see that, apart from getting the consensus tree (i.e., output file with
 Now, time to explore our runs with `Tracer`!
 
 > [!IMPORTANT]
-> There seems to be a couple of `#` in the header line when running v4.9 (not output when running the MPI version), and so `Tracer` may not properly read this file. There are also two columns that we do not need (`treegen` and `time`), so can remove the second and third column too. To implement these changes, you can run the following code snippet:
+> There seems to be a couple of `#` in the header line when running v4.9 (not output when running the MPI version), and so `Tracer` may not properly read this file. There are also two columns that we do not need (`treegen` and `time`), so we can remove the second and third column too. To implement these changes, you can run the following code snippet:
 >
 > ```sh
 > # Run from `01_PhyloBayes/01_pb_results`
